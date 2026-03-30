@@ -14,12 +14,12 @@ import java.util.List;
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int bookid;
+    private Integer bookid;
     private String bookName;
     private String author;
     private String publisher;
     @Column(unique = true)
-    private int isbnNo;
+    private String isbnNo;
     @OneToMany(mappedBy = "book")
     private List<BookCopy>bookCopies;
 }

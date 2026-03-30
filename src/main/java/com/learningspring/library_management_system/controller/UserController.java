@@ -31,7 +31,9 @@ public class UserController {
 
     @PostMapping("login")
     public ResponseEntity<?> login(@RequestBody User user){
-
+        if(user.getUsername()==null || user.getPassword()==null || user.getRole()==null){
+            throw new RuntimeException("All the fields are mandatory");
+        }
 
         Authentication authentication=authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(),user.getPassword()));
         if(!authentication.isAuthenticated()){

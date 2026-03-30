@@ -14,13 +14,28 @@ import java.util.List;
 public class BookCopy {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int copyid;
+    private Integer copyid;
+
     @ManyToOne
     @JoinColumn(name = "bookid")
     private Book book;
     private String status;
 
+    private Integer copyNumber;
+
+
     @ManyToOne
     @JoinColumn(name ="memberId")
     private User user;
+
+    @Override
+    public String toString() {
+        return "BookCopy{" +
+                "copyid=" + copyid +
+                ", book=" + book +
+                ", status='" + status + '\'' +
+                ", copyNumber=" + copyNumber +
+                ", user=" + user +
+                '}';
+    }
 }
