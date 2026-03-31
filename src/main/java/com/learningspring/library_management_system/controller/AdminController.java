@@ -8,10 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 public class AdminController {
@@ -20,10 +19,31 @@ public class AdminController {
     @Autowired
     private BookCopyService bookCopyService;
 
+
+
     @PostMapping("book")
     public ResponseEntity<?> addBookDetails(@RequestBody Book book){
         Book savedBook=bookService.saveBook(book);
         return new ResponseEntity<>(savedBook, HttpStatus.OK);
+    }
+
+    @PutMapping("book")
+    public ResponseEntity<?>updateBookDetails(@RequestBody Book book){
+        Book updatedBook=bookService.updateBook(book);
+        return new ResponseEntity<>(updatedBook,HttpStatus.OK);
+
+    }
+
+    @DeleteMapping("book/{bookid}")
+    public ResponseEntity<?> deleteBookDetails(@PathVariable  Integer bookid){
+        Book deletedBook=bookService.deleteBook(bookid);
+        return new ResponseEntity<>(deletedBook,HttpStatus.OK);
+    }
+
+    @GetMapping("books")
+    public ResponseEntity<?>getAllBooks(){
+        List<Book>allBooks=bookService.getAllBooks();
+        return new ResponseEntity<>(allBooks,HttpStatus.OK);
     }
 
     @PostMapping("book-copy")

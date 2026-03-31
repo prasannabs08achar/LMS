@@ -1,5 +1,6 @@
 package com.learningspring.library_management_system.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -21,6 +22,7 @@ public class User {
     private String role;
 
     @OneToMany(mappedBy = "user")
+    @JsonIgnore
     private List<BookCopy> copies;
 
 }

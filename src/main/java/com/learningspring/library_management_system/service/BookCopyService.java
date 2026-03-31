@@ -9,6 +9,8 @@ import com.learningspring.library_management_system.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+
 @Service
 public class BookCopyService {
     @Autowired
@@ -42,6 +44,10 @@ public class BookCopyService {
         if (!"ISSUED".equalsIgnoreCase(bookCopy.getStatus())) {
             bookCopy.setUser(null);
         }
+        if (book.getBookCopies() == null) {
+            book.setBookCopies(new ArrayList<>());
+        }
+
 //        System.out.println(bookCopy);
         return bookCopyRepo.save(bookCopy);
     }
@@ -69,5 +75,35 @@ public class BookCopyService {
         copy.setStatus("ISSUED");
 
         return bookCopyRepo.save(copy);
+    }
+
+    public boolean findCopyAvilable(Integer bookid) {
+        if(bookid==null){
+            throw new RuntimeException("Book Id field is compulsory");
+        }
+        Book book=bookRepo.findById(bookid)
+                .orElseThrow(()->new RuntimeException("No Book Id present"));
+        boolean val=bookCopyRepo.existsByBook_BookidAndStatus(bookid,"AVAILABLE");
+        return  val;
+    }
+
+    public BookCopy barrowBook(Integer bookid,Integer userId) {
+        boolean val=findCopyAvilable(bookid);
+        if(!val){
+            throw new RuntimeException("No books are available");
+        }
+        User user = userRepo.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Book book = bookRepo.findById(bookid)
+                .orElseThrow(() -> new RuntimeException("Book not found"));
+        BookCopy copy = bookCopyRepo
+                .findFirstByBookAndStatus(book, "AVAILABLE")
+                .orElseThrow(() -> new RuntimeException("No available copies"));
+
+        copy.setUser(user);
+        copy.setStatus("ISSUED");
+        return bookCopyRepo.save(copy);
+
     }
 }

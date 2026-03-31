@@ -1,5 +1,6 @@
 package com.learningspring.library_management_system.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -20,6 +21,8 @@ public class Book {
     private String publisher;
     @Column(unique = true)
     private String isbnNo;
-    @OneToMany(mappedBy = "book")
+
+    @OneToMany(mappedBy = "book",cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private List<BookCopy>bookCopies;
 }

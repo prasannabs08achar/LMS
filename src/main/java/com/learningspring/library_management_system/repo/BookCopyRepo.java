@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -15,4 +16,13 @@ public interface BookCopyRepo extends JpaRepository<BookCopy,Integer> {
     Integer findMaxCopyNumber(Integer bookId);
 
     Optional<BookCopy> findFirstByBookAndStatus(Book book, String available);
+
+
+
+
+
+    List<BookCopy> findAllByBook_Bookid(Integer bookid);
+
+
+    boolean existsByBook_BookidAndStatus(Integer bookid, String available);
 }

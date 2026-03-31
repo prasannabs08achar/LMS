@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface BookRepo extends JpaRepository<Book,Integer> {
+    boolean existsByIsbnNo(String isbnNo);
 }
